@@ -9,17 +9,18 @@
   * { box-sizing:border-box; }
   html, body { margin:0; height:100%; background:#111; overscroll-behavior:none; }
   body {
-    min-height:100dvh; display:flex; align-items:center; justify-content:center;
+    min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
     padding:env(safe-area-inset-top) env(safe-area-inset-right)
             env(safe-area-inset-bottom) env(safe-area-inset-left);
     -webkit-tap-highlight-color:transparent;
   }
   img {
     display:block; width:100%; height:auto;
-    max-height:100dvh; object-fit:contain;
+    max-height:calc(100dvh - 90px); object-fit:contain;
     opacity:0; transition:opacity .3s;
   }
   img.ready { opacity:1; }
+  h1 { margin:0; color:#fff; font:700 clamp(24px,7vw,44px) system-ui,sans-serif; text-align:center; }
   #loading { position:fixed; color:#aaa; font:16px system-ui,sans-serif; }
   #loading.hide { display:none; }
 </style>
@@ -27,6 +28,7 @@
 <body>
   <div id="loading">Đang tải mèo… 🐱</div>
   <img id="cat" src="Dance%20Cats%20GIF.gif" alt="Dance Cats" decoding="async" fetchpriority="high">
+  <h1>Thank you so much 💖</h1>
 <script>
   const img = document.getElementById('cat');
   const done = () => { img.classList.add('ready'); document.getElementById('loading').classList.add('hide'); };
